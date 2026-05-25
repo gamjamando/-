@@ -25,6 +25,7 @@
     paletteChapterId: null,
     paletteTheme: "classic",
     checkedOnly: false,
+    checkedCollapsedChapters: new Set(),
     quiz: null
   };
 
@@ -114,6 +115,15 @@
       list = list.filter((term) => term.categoryId === state.categoryId);
     }
     return list;
+  }
+
+  function getCheckedChapterGroups() {
+    return chapters
+      .map((chapter) => ({
+        chapter,
+        items: getChapterTerms(chapter.id).filter((term) => checkedTerms.has(term.id))
+      }))
+      .filter((group) => group.items.length);
   }
 
   function updateCheckedCount() {
@@ -287,7 +297,7 @@
     }
 
     if (state.checkedOnly) {
-      els.content.innerHTML = `<div class="term-list">${visible.map(renderTermRow).join("")}</div>`;
+      renderCheckedNotebook();
       return;
     }
 
@@ -305,6 +315,38 @@
         <div class="term-list">${group.items.map(renderTermRow).join("")}</div>
       </section>
     `).join("");
+  }
+
+  function renderCheckedNotebook() {
+    const groups = getCheckedChapterGroups();
+    if (!groups.length) {
+      renderEmpty("체크한 단어가 없습니다.");
+      return;
+    }
+
+    els.content.innerHTML = `
+      <div class="checked-notebook">
+        ${groups.map(renderCheckedChapterGroup).join("")}
+      </div>
+    `;
+  }
+
+  function renderCheckedChapterGroup(group) {
+    const { chapter, items } = group;
+    const collapsed = state.checkedCollapsedChapters.has(chapter.id);
+    const chapterColor = getChapterColor(chapter.id);
+    return `
+      <section class="checked-chapter-section" style="--chapter-color:${chapterColor}">
+        <button class="checked-section-header" type="button" data-checked-section="${chapter.id}" aria-expanded="${collapsed ? "false" : "true"}">
+          <span class="checked-section-main">
+            <span class="checked-section-caret" aria-hidden="true">${collapsed ? "▶" : "▼"}</span>
+            <span class="checked-section-title">${escapeHtml(chapter.id)} ${escapeHtml(chapter.title)}</span>
+          </span>
+          <span class="checked-section-count">[${items.length}]</span>
+        </button>
+        ${collapsed ? "" : `<div class="term-list">${items.map(renderTermRow).join("")}</div>`}
+      </section>
+    `;
   }
 
   function renderTermRow(term) {
@@ -703,6 +745,18 @@
     });
 
     els.content.addEventListener("click", (event) => {
+      const section = event.target.closest("[data-checked-section]");
+      if (section) {
+        const chapterId = section.dataset.checkedSection;
+        if (state.checkedCollapsedChapters.has(chapterId)) {
+          state.checkedCollapsedChapters.delete(chapterId);
+        } else {
+          state.checkedCollapsedChapters.add(chapterId);
+        }
+        renderContent();
+        return;
+      }
+
       const mark = event.target.closest("[data-mark]");
       if (mark) {
         event.stopPropagation();

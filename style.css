@@ -570,6 +570,67 @@ button {
   gap: 10px;
 }
 
+.checked-notebook {
+  display: grid;
+  gap: 18px;
+}
+
+.checked-chapter-section {
+  min-width: 0;
+}
+
+.checked-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 34px;
+  margin: 2px 0 8px;
+  padding: 0 0 7px;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  box-shadow: none;
+}
+
+.checked-section-main {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+}
+
+.checked-section-caret {
+  width: 16px;
+  color: var(--chapter-color);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.checked-section-title {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checked-section-count {
+  flex: 0 0 auto;
+  margin-left: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.checked-section-header:active {
+  color: var(--chapter-color);
+}
+
 .term-row:nth-child(odd) {
   background: #ffffff;
 }
