@@ -370,12 +370,19 @@ button {
 }
 
 .chapter-accent {
-  width: 40px;
-  height: 40px;
-  border-radius: 3px;
-  border: 1px solid var(--chapter-color);
-  background: #ffffff;
-  box-shadow: inset 5px 0 0 var(--chapter-color);
+  width: 16px;
+  height: 16px;
+
+  border-radius: 999px;
+
+  border: 1px solid var(--line-ink);
+
+  background: var(--chapter-color);
+
+  flex-shrink: 0;
+  box-shadow:
+  0 0 0 2px #fff,
+  0 0 0 3px var(--line-soft);
 }
 
 .primary-tabs {
@@ -906,7 +913,4 @@ button {
   .choice-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .chapter-accent {
-  display: none;
-}
 }
