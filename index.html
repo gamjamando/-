@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6c7ea3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="치의학 단어장">
+  <title>치의학용어 단어장</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <button id="backButton" class="icon-button hidden" type="button" aria-label="챕터 목록으로 돌아가기">‹</button>
+      <div>
+        <p class="eyebrow">Dental Wordbook</p>
+        <h1 id="screenTitle">치의학용어 단어장</h1>
+      </div>
+      <button id="checkedButton" class="checked-button" type="button">
+        체크 <span id="checkedCount">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section id="chapterScreen" class="screen active" aria-label="챕터 선택"></section>
+
+      <section id="studyScreen" class="screen" aria-label="학습 화면">
+        <div class="chapter-strip">
+          <div>
+            <p id="chapterMeta" class="eyebrow"></p>
+            <h2 id="chapterTitle"></h2>
+          </div>
+          <div id="chapterAccent" class="chapter-accent"></div>
+        </div>
+
+        <nav class="primary-tabs" aria-label="학습 모드">
+          <button class="tab-button active" type="button" data-mode="table">정리표</button>
+          <button class="tab-button" type="button" data-mode="cards">암기카드</button>
+          <button class="tab-button" type="button" data-mode="practice">시험</button>
+        </nav>
+
+        <div id="categoryFilter" class="category-filter"></div>
+        <div id="content" class="content"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/chapters.js"></script>
+  <script src="data/terms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
