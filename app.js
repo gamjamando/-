@@ -312,7 +312,7 @@
     return `
       <article class="term-row ${term.indent ? "indent" : ""} ${marked ? "marked-row" : ""}">
         <div class="term-word">
-          <div class="term-eng">${escapeHtml(term.term)}</div>
+          <div class="term-eng">${term.indent ? `<span class="indent-arrow" aria-hidden="true">↳</span> ` : ""}${escapeHtml(term.term)}</div>
           ${term.pronunciation ? `<div class="term-pron">[${escapeHtml(term.pronunciation)}]</div>` : ""}
         </div>
         <div class="term-meaning">
